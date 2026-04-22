@@ -106,11 +106,11 @@ const About = () => {
 
             <div className="grid grid-cols-2 gap-6">
               <div>
-                <h4 className="text-xl font-semibold text-white mb-2">Fast Learner</h4>
+                <h3 className="text-xl font-semibold text-white mb-2">Fast Learner</h3>
                 <p className="text-gray-400">Always eager to learn new technologies and adapt to changing requirements.</p>
               </div>
               <div>
-                <h4 className="text-xl font-semibold text-white mb-2">Problem Solver</h4>
+                <h3 className="text-xl font-semibold text-white mb-2">Problem Solver</h3>
                 <p className="text-gray-400">Love tackling complex challenges and finding efficient solutions.</p>
               </div>
             </div>
