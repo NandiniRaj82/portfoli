@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiFiX } from 'react-icons/fi';
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -80,6 +80,7 @@ const Navigation = () => {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-gray-300 hover:text-white focus:outline-none"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
             >
               {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
             </button>
