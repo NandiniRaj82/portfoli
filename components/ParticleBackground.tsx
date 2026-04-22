@@ -1,21 +1,41 @@
 'use client';
 
-import { useCallback } from "react";
-import Particles from "@tsparticles/react";
-import { loadSlim } from "@tsparticles/slim";
+import { useCallback, useState, useEffect } from "react";
 import type { Container, Engine } from "@tsparticles/engine";
 
 const ParticleBackground = () => {
-  const particlesInit = useCallback(async (engine: Engine) => {
-    await loadSlim(engine);
+  const [ParticlesComponent, setParticlesComponent] = useState<any>(null);
+  const [loadSlimFn, setLoadSlimFn] = useState<any>(null);
+
+  useEffect(() => {
+    const loadDependencies = async () => {
+      const [{ Particles }, { loadSlim }] = await Promise.all([
+        import("@tsparticles/react"),
+        import("@tsparticles/slim"),
+      ]);
+      setParticlesComponent(() => Particles);
+      setLoadSlimFn(() => loadSlim);
+    };
+
+    loadDependencies();
   }, []);
+
+  const particlesInit = useCallback(async (engine: Engine) => {
+    if (loadSlimFn) {
+      await loadSlimFn(engine);
+    }
+  }, [loadSlimFn]);
 
   const particlesLoaded = useCallback(async (container: Container | undefined) => {
     // Particles loaded callback
   }, []);
 
+  if (!ParticlesComponent || !loadSlimFn) {
+    return null; // Render nothing or a placeholder while the particles library is loading
+  }
+
   return (
-    <Particles
+    <ParticlesComponent
       id="tsparticles"
       particlesLoaded={particlesLoaded}
       options={{
